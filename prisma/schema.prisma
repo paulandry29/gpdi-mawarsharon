@@ -1,0 +1,99 @@
+// Prisma schema for GPDI Mawar Sharon Dampit
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Member {
+  id            String    @id @default(cuid())
+  name          String
+  dateOfBirth   DateTime
+  baptismalName String?
+  dateOfBaptism DateTime?
+  baptismCertUrl String?
+  phone         String
+  email         String?   @unique
+  address       String
+  maritalStatus String    // Belum Menikah, Menikah, Janda, Duda
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model WorshipSchedule {
+  id          String   @id @default(cuid())
+  dayOfWeek   String   // Minggu, Senin, Selasa, etc.
+  time        String   // "08:00 WIB"
+  title       String   // "Ibadah Umum"
+  description String?
+  location    String?
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)
+  updatedAt   DateTime @updatedAt
+}
+
+model News {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  imageUrl    String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  imageUrl    String?
+  date        DateTime
+  time        String   // "19:00 WIB"
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Sermon {
+  id          String   @id @default(cuid())
+  title       String
+  speaker     String
+  summary     String?
+  youtubeUrl  String
+  date        DateTime
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model GalleryAlbum {
+  id          String         @id @default(cuid())
+  title       String
+  description String?
+  photos      GalleryPhoto[]
+  createdAt   DateTime       @default(now())
+}
+
+model GalleryPhoto {
+  id       String       @id @default(cuid())
+  imageUrl String
+  caption  String?
+  albumId  String
+  album    GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
+}
+
+model SiteConfig {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
