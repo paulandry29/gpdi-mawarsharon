@@ -5,15 +5,15 @@ interface BibleVerse {
 
 async function fetchBibleVerse(): Promise<BibleVerse> {
   try {
-    // Use bible-api.com for random verse - Indonesian translation
+    // Use bible-api.com for random verse
     const books = [
-      { book: "Mazmur", chapters: 150 },
-      { book: "Amsal", chapters: 31 },
-      { book: "Yohanes", chapters: 21 },
-      { book: "Roma", chapters: 16 },
-      { book: "Filipi", chapters: 4 },
-      { book: "Kolose", chapters: 4 },
-      { book: "Ibrani", chapters: 13 },
+      { book: "Psalms", chapters: 150 },
+      { book: "Proverbs", chapters: 31 },
+      { book: "John", chapters: 21 },
+      { book: "Romans", chapters: 16 },
+      { book: "Philippians", chapters: 4 },
+      { book: "Colossians", chapters: 4 },
+      { book: "Hebrews", chapters: 13 },
     ];
 
     // Pick based on day of year for consistency within a day
